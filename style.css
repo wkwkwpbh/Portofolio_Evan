@@ -1,0 +1,576 @@
+/* --- Reset & Gaya Dasar --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Gaya dasar body (tanpa background di sini) */
+body {
+    color: #f8fafc; /* Warna teks utama tetap putih terang */
+    line-height: 1.6;
+    min-height: 100vh;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed; /* Gambar tetap diam saat di-scroll */
+}
+
+/* --- BACKGROUND BERBEDA DI SETIAP HALAMAN --- */
+
+/* 1. Background Halaman Dashboard (Tema Coding/Sistem Informasi) */
+#bg-dashboard {
+    background-image: linear-gradient(rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.85)), 
+                      url('gambar kece.avif');
+}
+
+/* 2. Background Halaman About (Tema Universitas/Pembelajaran/Minimalis) */
+#bg-about {
+    background-image: linear-gradient(rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.85)), 
+                      url('https://images.unsplash.com/photo-1434030216411-0b793f4b4173?q=80&w=1200'); /* Gambar meja belajar/buku */
+}
+
+/* 3. Background Halaman Contact (Tema Komunikasi/Surat/Relasi) */
+#bg-contact {
+    background-image: linear-gradient(rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.85)), 
+                      url('https://images.unsplash.com/photo-1523966211575-eb4a01e7dd51?q=80&w=1200'); /* Gambar bernuansa surat/koneksi */
+}
+
+
+/* --- Navigasi --- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 10%;
+    background-color: #212121; /* Biru solid yang elegan */
+    border-bottom: 1px solid #212121;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+}
+
+.logo {
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: #ffffff;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 1.5rem;
+}
+
+.nav-links a {
+    color: #93c5fd;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.nav-links a:hover, .nav-links a.active {
+    color: #ffffff;
+}
+
+/* --- Wadah Konten Utama --- */
+.container {
+    max-width: 800px;
+    margin: 4rem auto;
+    padding: 0 1.5rem;
+}
+
+/* --- EFEK TRANSISI MUNCUL (Fade In) --- */
+.fade-in {
+    animation: munculHalus 0.5s ease-out forwards;
+}
+
+@keyframes munculHalus {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* --- Gaya Tambahan untuk Elemen Halaman --- */
+h1 {
+    font-size: 2.5rem;
+    color: #ffffff;
+    margin-bottom: 1rem;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+p {
+    font-size: 1.1rem;
+    color: #cbd5e1;
+    margin-bottom: 1.5rem;
+}
+
+.stats-grid {
+    display: flex;
+    gap: 1rem;
+}
+
+.card {
+    background: rgba(30, 41, 59, 0.7); 
+    backdrop-filter: blur(8px); /* Efek blur kaca modern */
+    padding: 1.2rem;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    flex: 1;
+}
+
+.card h3 {
+    color: #38bdf8;
+    margin-bottom: 0.3rem;
+}
+
+/* ================================================= */
+/* PROJECT SECTION */
+/* ================================================= */
+
+/* --- EDITAN UNTUK MEMBUAT LAYOUT LEBIH KECIL & PROPORSIONAL --- */
+
+.project-section {
+    max-width: 500px; /* Membatasi lebar maksimal agar tidak terlalu besar */
+    margin: 50px auto 0 auto; /* Menengahkannya secara otomatis */
+    padding: 40px 1.5rem; /* Mengurangi padding yang terlalu besar */
+}
+
+.project-section h2 {
+    text-align: center;
+    font-size: 1.8rem; /* Mengecilkan ukuran judul */
+    color: #ffffff;
+    margin-bottom: 8px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+.subtitle {
+    text-align: center;
+    color: #cbd5e1;
+    font-size: 0.95rem; /* Mengecilkan teks subtitle */
+    margin-bottom: 35px; /* Mengurangi jarak ke bawah */
+}
+
+/* Grid Project */
+.project-grid {
+    display: grid;
+    /* Mengecilkan batas minimum card dari 320px menjadi 280px agar card terlihat lebih compact */
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); 
+    gap: 20px; /* Mempersempit jarak antar card */
+}
+
+/* Card Project */
+.project-card {
+    background: rgba(30, 41, 59, 0.7);
+    backdrop-filter: blur(10px);
+    border-radius: 12px; /* Sedikit memperkecil lengkungan sudut */
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    animation: fadeUp 0.6s ease-out; /* Mengurangi durasi animasi agar lebih responsif */
+}
+
+.project-card:hover {
+    transform: translateY(-6px); /* Mengurangi jarak lompatan saat di-hover agar smooth */
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+}
+
+/* Gambar (BAGIAN KRUSIAL YANG DIUBAH) */
+.project-card img {
+    width: 100%; /* Gambar wajib 100% agar memenuhi lebar card dengan pas */
+    height: 160px; /* Mengecilkan tinggi gambar dari 220px menjadi 160px agar proporsional */
+    object-fit: cover; /* Memastikan gambar tidak gepeng */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Isi Konten */
+.project-content {
+    padding: 1.2rem; /* Memberikan ruang teks yang pas di dalam card */
+}
+
+/* Gaya Judul Project di Dalam Card */
+.project-content h3 {
+    font-size: 1.2rem;
+    color: #ffffff;
+    margin-bottom: 8px;
+}
+
+.project-content p {
+    color: #cbd5e1;
+    font-size: 0.85rem; /* Mengecilkan ukuran teks penjelasan */
+    line-height: 1.5;
+}
+
+/* Tombol */
+.btn-project {
+    display: inline-block;
+    margin-top: 15px;
+    text-decoration: none;
+    background: #2563eb;
+    color: white;
+    padding: 8px 18px; /* Mengecilkan ukuran tombol */
+    font-size: 0.85rem;
+    font-weight: 500;
+    border-radius: 6px;
+    transition: background 0.2s;
+}
+
+.btn-project:hover {
+    background: #1e40af;
+}
+
+/* Animasi Muncul */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px); /* Dikurangi dari 40px agar transisinya tidak terlalu jauh */
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Scroll Halus */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Responsive */
+@media(max-width: 768px) {
+    .stats-grid {
+        flex-direction: column;
+    }
+    .project-section {
+        padding: 40px 15px;
+    }
+    .project-section h2 {
+        font-size: 1.5rem;
+    }
+
+    
+}
+
+/* ================= STYLE LOADING PAGE / PRELOADER ================= */
+#loading-page {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 100vh !important;
+    background-color: #0f172a !important; /* Warna gelap background loading */
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: center !important;
+    z-index: 99999 !important; /* Angka z-index dinaikkan maksimal agar tidak tertutup box contact */
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+/* Animasi Spinner Bulat */
+.spinner {
+    width: 45px !important;
+    height: 45px !important;
+    border: 5px solid rgba(255, 255, 255, 0.1) !important;
+    border-top: 5px solid #2563eb !important; /* Warna biru navbar */
+    border-radius: 50% !important;
+    animation: putarSpinner 0.8s linear infinite !important;
+}
+
+/* Teks Di Bawah Spinner */
+.loading-text {
+    margin-top: 20px !important;
+    color: #cbd5e1 !important;
+    font-size: 0.95rem !important;
+    letter-spacing: 1px !important;
+    font-family: 'Segoe UI', sans-serif !important;
+}
+
+/* KETIKA LOADING SELESAI (DIPICU OLEH JAVASCRIPT) */
+#loading-page.preload-finish {
+    opacity: 0 !important;
+    visibility: hidden !important;
+}
+
+/* Keyframes untuk animasi berputar */
+@keyframes putarSpinner {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* ================= ABOUT ME LAYOUT STYLE ================= */
+.about-container {
+    max-width: 1000px;
+    margin: 4rem auto;
+    padding: 0 1.5rem;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 3rem;
+    align-items: start;
+}
+
+/* Kiri: Profil */
+.about-left {
+    text-align: center;
+    background: rgba(30, 41, 59, 0.5);
+    backdrop-filter: blur(8px);
+    padding: 2.5rem 1.5rem;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.profile-frame {
+    width: 150px;
+    height: 150px;
+    margin: 0 auto 1.5rem auto;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid #1d4ed8;
+    box-shadow: 0 0 15px rgba(29, 78, 216, 0.5);
+}
+
+.profile-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.about-left h2 {
+    font-size: 1.5rem;
+    color: #ffffff;
+    margin-bottom: 0.2rem;
+}
+
+.title-sub {
+    font-size: 0.9rem;
+    color: #94a3b8;
+}
+
+/* Kanan: Detail & Terminal */
+.terminal-box {
+    background: #0b0f19;
+    border-radius: 8px;
+    border: 1px solid #334155;
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+}
+
+.terminal-header {
+    background: #1e293b;
+    padding: 0.5rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    display: inline-block;
+}
+.dot.red { background: #ef4444; }
+.dot.yellow { background: #eab308; }
+.dot.green { background: #22c55e; }
+
+.terminal-title {
+    color: #94a3b8;
+    font-size: 0.8rem;
+    margin-left: 0.5rem;
+    font-family: monospace;
+}
+
+.terminal-body {
+    padding: 1.2rem;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.9rem;
+    color: #cbd5e1;
+    line-height: 1.5;
+}
+
+.code-purple { color: #c084fc; }
+.code-green { color: #4ade80; }
+
+.about-bio p {
+    font-size: 1.05rem;
+    color: #cbd5e1;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+    font-family: 'Consolas', 'Courier New', monospace;
+}
+
+/* Tech Stack Icons */
+.tech-stack-section h3 {
+    font-size: 1.2rem;
+    color: #ffffff;
+    margin-bottom: 1rem;
+}
+
+.tech-icons {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.icon-box {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    width: 50px;
+    height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 8px;
+    font-size: 1.8rem;
+    color: #38bdf8;
+    transition: all 0.2s ease;
+}
+
+.icon-box:hover {
+    background: #1d4ed8;
+    color: #ffffff;
+    transform: translateY(-3px);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .about-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+}
+
+/* ================= ELEGANT IT CONTACT LAYOUT ================= */
+
+/* Mengatur ulang container khusus di halaman contact agar lebih elegan */
+#bg-contact .container {
+    max-width: 650px; /* Lebar box yang ideal dan terfokus */
+    margin: 6rem auto;
+    padding: 3rem 2.5rem;
+    background: rgba(15, 23, 42, 0.65); /* Efek gelap transparan ultra modern */
+    backdrop-filter: blur(12px); /* Efek kaca (Glassmorphism) */
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.08); /* Border tipis elegan */
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 
+                0 0 30px rgba(37, 99, 235, 0.15); /* Soft Blue Glow khas IT */
+    text-align: center;
+}
+
+/* Judul Utama */
+#bg-contact .container h1 {
+    font-size: 2.3rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    background: linear-gradient(135deg, #ffffff 60%, #38bdf8); /* Efek teks gradasi */
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 1.2rem;
+}
+
+/* Deskripsi Teks */
+#bg-contact .container p:first-of-type {
+    font-size: 1rem;
+    color: #94a3b8; /* Abu-abu soft profesional */
+    line-height: 1.6;
+    margin-bottom: 2.5rem;
+}
+
+/* Tampilan Email bergaya Komponen Antarmuka API */
+#bg-contact .container p[style*="font-weight: bold"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(30, 41, 59, 0.8);
+    border: 1px solid rgba(56, 189, 248, 0.2);
+    padding: 0.8rem 1.8rem;
+    border-radius: 50px; /* Membuat lonjong capsule modern */
+    color: #3dbeff !important; /* Biru cerah futuristik */
+    font-family: 'Consolas', 'Courier New', monospace; /* Font ala kode programming */
+    font-size: 1.1rem !important;
+    letter-spacing: 0.5px;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+    margin-bottom: 2.5rem !important;
+    transition: all 0.3s ease;
+}
+
+/* Efek hover lembut pada capsule email */
+#bg-contact .container p[style*="font-weight: bold"]:hover {
+    border-color: #38bdf8;
+    box-shadow: 0 0 15px rgba(56, 189, 248, 0.25);
+    transform: translateY(-2px);
+}
+
+/* Baris Media Sosial */
+#bg-contact .social-container {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-top: 1rem;
+}
+
+/* Tombol Lingkaran Ikon Media Sosial */
+#bg-contact .social-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #cbd5e1;
+    font-size: 1.5rem;
+    text-decoration: none;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Efek pegas bouncy */
+}
+
+/* Efek umum saat ikon didekati kursor */
+#bg-contact .social-icon:hover {
+    transform: translateY(-6px);
+    color: #ffffff;
+}
+
+/* Warna spesifik & efek glow masing-masing brand */
+#bg-contact .social-icon.linkedin:hover {
+    background-color: #0077b5;
+    border-color: #0077b5;
+    box-shadow: 0 10px 20px rgba(0, 119, 181, 0.4);
+}
+
+#bg-contact .social-icon.instagram:hover {
+    background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+    border-color: #dc2743;
+    box-shadow: 0 10px 20px rgba(220, 39, 67, 0.4);
+}
+
+#bg-contact .social-icon.github:hover {
+    background-color: #24292e;
+    border-color: #475569;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.6);
+}
+
+/* Optimasi Responsif di HP */
+@media (max-width: 640px) {
+    #bg-contact .container {
+        margin: 3rem 1rem;
+        padding: 2.5rem 1.5rem;
+    }
+    #bg-contact .container h1 {
+        font-size: 1.9rem;
+    }
+    #bg-contact .container p[style*="font-weight: bold"] {
+        font-size: 0.95rem !important;
+        padding: 0.8rem 1.2rem;
+    }
+}

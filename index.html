@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Portofolio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body id="bg-dashboard">
+
+    <div id="loading-page">
+        <div class="spinner"></div>
+        <p class="loading-text">Memuat Portofolio...</p>
+    </div>
+
+    <nav class="navbar">
+        <div class="logo">MY Portofolio</div>
+        <ul class="nav-links">
+            <li><a href="index.html" class="active">Dashboard</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <main class="container fade-in">
+        <h1>Selamat Datang di Dashboard</h1>
+        <p>👨‍💻 Halo Semuanyaaa Selamat Datang di Dashboard Portofolio Saya!.. Perkenalkan Saya Muhammad Evan  Syabana, seorang mahasiswa Sistem Informasi yang memiliki minat di bidang Web Development,
+             UI/UX Design, dan Mobile Development. Website ini merupakan media untuk memperkenalkan diri, menampilkan project yang telah saya kerjakan, 
+             serta berbagai keterampilan yang saya miliki di dunia teknologi. Terima kasih telah berkunjung, selamat menjelajahi portofolio saya! 🚀.</p>
+        
+        <div class="stats-grid">
+            <div class="card">
+                <h3>1+</h3>
+                <p style="margin: 0; font-size: 0.9rem; color: #64748b;">Proyek Selesai</p>
+            </div>
+            <div class="card">
+                <h3>HTML, CSS & JAVASCRIPT</h3>
+                <p style="margin: 0; font-size: 0.9rem; color: #64748b;">Skill</p>
+            </div>
+        </div>
+    </main>
+
+    <section class="project-section">
+        <h2>Project Yang Pernah Saya Buat</h2>
+        <p class="subtitle">
+            Ini adalah projects yang saya buat. Sebuah project sederhana untuk tugas kampus.
+        </p>
+
+        <div class="project-grid">
+            <div class="project-card">
+                <img src="easy.jpeg" alt="Website Perpustakaan">
+                <div class="project-content">
+                    <h3>Website Perpustakaan</h3>
+                    <p>
+                        Website CRUD menggunakan HTML, CSS, PHP dan MySQL.
+                    </p>
+                    <a href="https://wkwkwpbh.github.io/projectsUASevan.github.io/index.html" class="btn-project">Lihat Project</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        window.addEventListener('load', () => {
+            const preloader = document.getElementById('loading-page');
+            // Memberikan sedikit jeda (0.8 detik) agar animasi terlihat dulu, lalu memudar
+            setTimeout(() => {
+                preloader.classList.add('preload-finish');
+            }, 800);
+        });
+    </script>
+
+</body>
+</html>

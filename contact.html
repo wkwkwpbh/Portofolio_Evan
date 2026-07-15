@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - Portofolio</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- INTERNAL CSS KHUSUS LOADING (Supaya langsung dieksekusi browser tanpa nunggu file luar) -->
+    <style>
+        #loading-page {
+            position: fixed !important;
+            top: 0 !important;
+            left: 0 !important;
+            width: 100% !important;
+            height: 100vh !important;
+            background-color: #0f172a !important;
+            display: flex !important;
+            flex-direction: column !important;
+            justify-content: center !important;
+            align-items: center !important;
+            z-index: 999999 !important;
+            opacity: 1 !important;
+            visibility: visible !important;
+            transition: opacity 0.4s ease, visibility 0.4s ease !important;
+        }
+
+        .spinner {
+            width: 45px !important;
+            height: 45px !important;
+            border: 5px solid rgba(255, 255, 255, 0.1) !important;
+            border-top: 5px solid #2563eb !important;
+            border-radius: 50% !important;
+            animation: putarSpinner 0.8s linear infinite !important;
+        }
+
+        .loading-text {
+            margin-top: 20px !important;
+            color: #cbd5e1 !important;
+            font-size: 0.95rem !important;
+            letter-spacing: 1px !important;
+            font-family: 'Segoe UI', sans-serif !important;
+        }
+
+        #loading-page.preload-finish {
+            opacity: 0 !important;
+            visibility: hidden !important;
+            pointer-events: none !important;
+        }
+
+        @keyframes putarSpinner {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body id="bg-contact">
+
+    <div id="loading-page">
+        <div class="spinner"></div>
+        <p class="loading-text">Memuat Halaman Kontak...</p>
+    </div>
+
+    <nav class="navbar">
+        <div class="logo">MY Portofolio.</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Dashboard</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html" class="active">Contact</a></li>
+        </ul>
+    </nav>
+
+    <main class="container fade-in">
+        <h1>Hubungi Saya</h1>
+        <p>Jika Anda tertarik untuk berkolaborasi atau memiliki pertanyaan, silakan hubungi melalui kontak di bawah ini:</p>
+        
+        <p style="font-weight: bold; color: #38bdf8; font-size: 1.2rem; margin-bottom: 2rem;">
+            📧 evandut512@gmail.com
+        </p>
+
+        <div class="social-container">
+            <a href="https://www.linkedin.com/in/evan-syabana-805243309/" target="_blank" class="social-icon linkedin" title="LinkedIn">
+                <i class="fab fa-linkedin-in"></i>
+            </a>
+            <a href="https://www.instagram.com/panggilakuepuy/?hl=id" target="_blank" class="social-icon instagram" title="Instagram">
+                <i class="fab fa-instagram"></i>
+            </a>
+            <a href="https://github.com/wkwkwpbh" target="_blank" class="social-icon github" title="GitHub">
+                <i class="fab fa-github"></i>
+            </a>
+        </div>
+    </main>
+
+    <!-- LOGIKA JAVASCRIPT -->
+    <script>
+        // Kita gunakan DOMContentLoaded agar script langsung jalan begitu HTML kelar dibaca
+        document.addEventListener('DOMContentLoaded', () => {
+            const preloader = document.getElementById('loading-page');
+            
+            // Beri jeda 1 detik penuh agar transisi terlihat jelas
+            setTimeout(() => {
+                if(preloader) {
+                    preloader.classList.add('preload-finish');
+                }
+            }, 1000);
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Me - Portofolio</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body id="bg-about">
+
+    <div id="loading-page">
+        <div class="spinner"></div>
+        <p class="loading-text">Memuat Halaman About...</p>
+    </div>
+
+    <nav class="navbar">
+        <div class="logo">MY Portofolio </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Dashboard</a></li>
+            <li><a href="about.html" class="active">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <main class="about-container fade-in">
+        <div class="about-grid">
+            
+            <div class="about-left">
+                <div class="profile-frame">
+                    <img src="foto-profil.jpg" alt="Muhammad Evan Sya'bana" onerror="this.src='foto epuy.jpeg'">
+                </div>
+                <h2>Evan Sya'bana</h2>
+                <p class="title-sub">NIM: 241011700950</p>
+            </div>
+
+            <div class="about-right">
+                <div class="terminal-box">
+                    <div class="terminal-header">
+                        <span class="dot red"></span>
+                        <span class="dot yellow"></span>
+                        <span class="dot green"></span>
+                        <span class="terminal-title">about_me.js</span>
+                    </div>
+                    <div class="terminal-body">
+                        <p><span class="code-purple">const</span> student = {</p>
+                        <p>&nbsp;&nbsp;&nbsp;&nbsp;name: <span class="code-green">'Muhammad Evan Sya\'bana'</span>,</p>
+                        <p>&nbsp;&nbsp;&nbsp;&nbsp;college: <span class="code-green">'Universitas Pamulang'</span>,</p>
+                        <p>&nbsp;&nbsp;&nbsp;&nbsp;major: <span class="code-green">'Sistem Informasi'</span>,</p>
+                        <p>&nbsp;&nbsp;&nbsp;&nbsp;faculty: <span class="code-green">'Ilmu Komputer'</span></p>
+                        <p>};</p>
+                    </div>
+                </div>
+
+                <div class="about-bio">
+                   <B> <p>Saya adalah seorang mahasiswa Sistem Informasi yang fokus pada pengembangan perangkat lunak dan desain antarmuka pengguna. Berpengalaman dalam menerjemahkan logika sistem
+                     ke dalam kode pemrograman serta merancang visual yang intuitif untuk platform digital.</p></B>
+                </div>
+
+                
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <script>
+        window.addEventListener('load', () => {
+            const preloader = document.getElementById('loading-page');
+            setTimeout(() => {
+                preloader.classList.add('preload-finish');
+            }, 600);
+        });
+    </script>
+</body>
+</html>
